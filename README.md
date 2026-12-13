@@ -1,6 +1,8 @@
 # Rayleigh's clamped plate conjecture in every dimension
 
-[Version 2 (PDF)](rayleigh.pdf) · [Equality proof](rigidity.tex) · [LaTeX source](rayleigh.tex) · [Verification record](verification/README.md) · [Version 1 on Zenodo](https://doi.org/10.5281/zenodo.25164964)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25166087.svg)](https://doi.org/10.5281/zenodo.25166087)
+
+[Version 2 (PDF)](rayleigh.pdf) · [Zenodo v2](https://doi.org/10.5281/zenodo.25166087) · [all versions](https://doi.org/10.5281/zenodo.25164963) · [Equality proof](rigidity.tex) · [LaTeX source](rayleigh.tex) · [Verification record](verification/README.md)
 
 **Version 2 · 14 December 2026.** This computer-assisted preprint proposes a proof of the volume inequality and characterizes all equality cases in every dimension. It has not undergone peer review or formal verification.
 

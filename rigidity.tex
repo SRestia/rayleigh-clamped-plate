@@ -33,8 +33,8 @@ In particular, for locally Lipschitz domains equality holds precisely
 for balls.
 \end{theorem}
 
-The space and capacity formulations in dimensions four and five
-appear in \cite[Proposition~4.3]{DSZ} and \cite[Section~5.2]{Sur}.
+The equality case in dimensions four and five is already characterized,
+with these space and capacity formulations, in \cite[Proposition~4.3]{DSZ} and \cite[Section~5.2]{Sur}.
 Here the geometric step uses the full Hessian remainder in every
 dimension. We give the cutoff argument for arbitrary relatively
 closed holes below.
@@ -131,7 +131,8 @@ on $B$, necessarily one since it equals one on $D$. We obtain
 $|B\setminus\Omega|=0$. Equal volumes imply $|\Omega\setminus B|=0$,
 and openness gives $\Omega\subset B$ since every neighborhood of
 a point outside the open ball meets its exterior in positive measure.
-Balls agreeing almost everywhere coincide. Hence every real minimizer
+Balls agreeing almost everywhere coincide; in (2) and (3) the ball likewise
+differs from $\Omega$ by a null set, so the ball is unique. Hence every real minimizer
 gives the same ball and is proportional to its profile. The real and
 imaginary parts of a complex minimizer, if nonzero, separately minimize
 by the comparison inequality. This proves the eigenspace assertion.
@@ -188,7 +189,8 @@ This proves the cutoff assertion.
 \paragraph{From compact sets to a relatively closed hole.}
 Suppose (2) holds and let $E=B\setminus\Omega$. For each compact
 $K\subset E$ choose $\psi\in C_c^\infty(B)$ equal to one near $K$.
-Approximate $\psi$ in $H^2$ by $\psi_j\in C_c^\infty(\Omega)$.
+Approximate $\psi$ in $H^2$ by $\psi_j\in C_c^\infty(\Omega)$, taking real parts
+so that the capacity tests are real valued.
 The differences $\psi-\psi_j$ equal one near $K$, hence
 $\operatorname{Cap}(K)=0$. Write $E=\bigcup_{j\ge1}K_j$ using a
 compact exhaustion of $B$ intersected with $E$. For any $\epsilon>0$
@@ -200,7 +202,7 @@ there with norm at most $\epsilon$. The definition now gives
 $\operatorname{Cap}(E)=0$.
 
 Conversely, in (3) we have $|E|=0$ by the $L^2$ term in the capacity
-and inner regularity of Lebesgue measure. For $\psi\in C_c^\infty(B)$
+and inner regularity of Lebesgue measure, hence $|B|=|\Omega|$. For $\psi\in C_c^\infty(B)$
 the set $K=E\cap\operatorname{supp}\psi$ is compact and has capacity
 zero. Using exact cutoffs $\eta_j$ for $K$ tending to zero in $H^2$,
 the functions $\psi(1-\eta_j)$ belong to $C_c^\infty(\Omega)$ and

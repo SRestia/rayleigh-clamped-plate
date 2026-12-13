@@ -19,7 +19,7 @@ The proof retains the three nonnegative squares from the local comparison on a s
 
 Rayleigh posed the planar question in 1877. The paper discusses earlier work in dimensions 2 and 3 by Nadirashvili and Ashbaugh–Benguria, and in dimensions 4 and 5 by [Suragan](https://arxiv.org/abs/2611.11250) and [Dai–Sun–Zhang](https://arxiv.org/abs/2611.29957). The two latter works already discuss equality in those dimensions. We reprove the cases n ≤ 5 and claim no novelty there. The method builds on the nonlinear energy of the [buckling paper](https://doi.org/10.5281/zenodo.25163131).
 
-GPT wrote the proof and certificates. Two adversarial Claude reviews covered the [version 1 comparison](verification/README.md#version-1). The new argument has a separate [internal GPT review](verification/rigidity.md) and [check of strictness and overlap](verification/overlap.md). The Zenodo link above points to the original comparison-only manuscript.
+GPT wrote the proof and certificates. Two adversarial Claude reviews covered the [version 1 comparison](verification/README.md#version-1). The equality argument has an [internal GPT review](verification/rigidity.md), a [check of strictness and overlap](verification/overlap.md), and a third independent Claude review (verdict: closed, no gap; see [verification/README.md](verification/README.md#version-2)). There is no human expert review.
 
 ## Reproduce the principal checks
 

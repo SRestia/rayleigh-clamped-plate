@@ -35,7 +35,8 @@ One rederived the analytic identities and reviewed the rearrangement.
 The other reran the certificates and performed independent numerical
 cross-checks. Version~2 adds the equality argument in
 Section~\ref{sec:rigidity}, using the same certificates.
-The earlier reviews did not cover this addition. See the
+A third independent Claude review (Opus 5.5) examined this addition and
+found it closed; its minor presentational points are incorporated. See the
 \href{https://github.com/SRestia/rayleigh-clamped-plate}{repository}
 for code, logs and the scope of the AI checks.
 \end{quote}
@@ -154,7 +155,7 @@ $r=|x|$, $e_r=x/r$. The tangent line to $H$ at $y(r)$ gives
  &\ge -(L'+mL/r)v^2+2L|v||\nabla v|\\
  &\ge -\operatorname{div}(L e_r v^2).
 \end{align*}
-The inner boundary flux tends to zero since $L=O(r)$ there.
+The field $Le_r=(L/r)x$ is smooth at the origin since $L=O(r)$, so there is no inner flux.
 There is no outer flux because $v$ vanishes on a neighborhood of
 the boundary. Integrate first for these tests. Strong $H^1$ continuity
 of $\mathcal I$ then permits passage to $F^*$ without evaluating any

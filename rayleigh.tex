@@ -5,15 +5,17 @@
 \newtheorem{theorem}{Theorem}
 \setlength{\emergencystretch}{2em}
 \title{A nonlinear energy for Rayleigh's clamped plate problem\\
-\large Volume comparison in every dimension}
-\author{Shuo Zhang\thanks{ORCID \href{https://orcid.org/0009-0001-3612-7703}{0009-0001-3612-7703}. Independent researcher. GitHub: SRestia.}\\[2pt]\normalsize with Claude (Anthropic) and GPT (OpenAI); see the contribution statement before the references}
-\date{14 December 2026 \quad $\cdot$ \quad Preprint, version 1}
+\large Volume comparison and equality in every dimension}
+\author{Shuo Zhang\thanks{ORCID \href{https://orcid.org/0009-0001-3612-7703}{0009-0001-3612-7703}. Independent researcher. GitHub: SRestia.}\\[2pt]\normalsize with Claude (Anthropic) and GPT (OpenAI)}
+\date{14 December 2026 \quad $\cdot$ \quad Preprint, version 2}
 \begin{document}
 \maketitle
 \begin{abstract}
 We propose a computer-assisted proof that the ball minimizes the
 fundamental clamped plate eigenvalue at fixed volume in every
-dimension $n\ge1$. A transformation of a function and its gradient
+dimension $n\ge1$. Equality holds precisely for balls up to removal
+of relatively closed sets of zero $H^2$ capacity. In the equality
+case the first eigenvalue is simple. A transformation of a function and its gradient
 gives a scalar energy that decreases under symmetric rearrangement.
 Its gradient integrand has second derivative between zero and two.
 This upper bound absorbs the local error with a single divergence
@@ -21,14 +23,21 @@ field. The lower bound yields the comparison on the ball.
 We reduce the required signs to a finite collection of explicit
 polynomial and real-ball arithmetic tests. In large dimensions a
 single analytic argument and two uniform certificates suffice.
+The local remainder determines the center of a minimizing ball
+from any one regular patch of a first eigenfunction.
 \end{abstract}
 \begin{quote}\small
-\textbf{Status (14 December 2026): computer-assisted proof with a verification record, not peer reviewed.}
-The proof, the certificates and the manuscript were written by an AI system (GPT-6.3 Astra, OpenAI). Two independent reviews by Claude (Opus 5.5, Anthropic), which did not write the text, examined it adversarially.
-The analytic review rederived the local square identity, the differential identities, the endpoint expansions and the certificate interfaces symbolically, checked the rearrangement and volume step, and found no gap.
-The computational review reran every certificate in an isolated copy (dimensions $1$--$1500$, the boundary and far-field certificates, and the audits; all outputs identical to the recorded logs), checked that each script certifies exactly the inequality the analysis needs, and cross-checked the certified quantities with an independent 60-digit implementation at $n=1,2,3,6,7,20,100,1500,1501,5000$; it found no uncovered dimension or radius.
-A literature search on 14 December 2026 found no earlier or concurrent claim for any $n\ge6$.
-There is no peer review and no formal (Lean) verification. Code, logs and review records: \url{https://github.com/SRestia/rayleigh-clamped-plate}.
+\textbf{Verification status.} This computer-assisted preprint has
+not been peer reviewed or formally verified. Two AI reviews by
+Claude (Opus 5.5, Anthropic) examined the comparison in
+\href{https://doi.org/10.5281/zenodo.25164964}{version~1}.
+One rederived the analytic identities and reviewed the rearrangement.
+The other reran the certificates and performed independent numerical
+cross-checks. Version~2 adds the equality argument in
+Section~\ref{sec:rigidity}, using the same certificates.
+The earlier reviews did not cover this addition. See the
+\href{https://github.com/SRestia/rayleigh-clamped-plate}{repository}
+for code, logs and the scope of the AI checks.
 \end{quote}
 
 
@@ -58,8 +67,9 @@ same set. Their transformations have an obstruction in dimension
 six. We use their homogeneous ansatz and the idea of retaining the
 full Hessian, together with the nonlinear energy approach of the
 buckling manuscript \cite{Buck}. The same calculation covers the low dimensions. No prior
-clamped plate comparison theorem is an input. We address neither uniqueness of minimizers
-nor the stronger same-domain inequality.
+clamped plate comparison theorem is an input. Theorem~\ref{thm:rigidity}
+classifies all equality cases. We do not claim the stronger
+same-domain inequality.
 
 \paragraph{The change in the comparison.}
 Rescale the problem to the volume of $B_k$, where the radial
@@ -77,13 +87,14 @@ at the gradient of the radial model. This permits a nonzero intercept
 in the large-gradient asymptotics of $H'$. It also leaves strictly
 positive slack on constant states, as computed in \eqref{eq:zero-plateau}.
 
-The proof has two parts. Sections~\ref{sec:zero-local} and
+Sections~\ref{sec:zero-local} and
 \ref{sec:volume} reduce the comparison to radial inequalities.
 For $1\le n\le1500$ the reader can then go directly to
 Section~\ref{sec:finite}. For $n\ge1500$ the uniform argument in
 Section~\ref{sec:uniform} treats the gradient multiplier analytically
 and certifies one curvature inequality on two adjacent
-ranges of the boundary coordinate.
+ranges of the boundary coordinate. Section~\ref{sec:rigidity}
+uses strictness of one multiplier bound from both ranges of dimensions.
 
 \input{ball}
 \input{local}
@@ -144,7 +155,10 @@ $r=|x|$, $e_r=x/r$. The tangent line to $H$ at $y(r)$ gives
  &\ge -\operatorname{div}(L e_r v^2).
 \end{align*}
 The inner boundary flux tends to zero since $L=O(r)$ there.
-Integration and density therefore give $\mathcal I(F^*)\ge0$.
+There is no outer flux because $v$ vanishes on a neighborhood of
+the boundary. Integrate first for these tests. Strong $H^1$ continuity
+of $\mathcal I$ then permits passage to $F^*$ without evaluating any
+boundary trace involving the singular coefficient $L$. This gives $\mathcal I(F^*)\ge0$.
 This is where the volume assumption enters.
 
 \begin{proof}[Proof of Theorem~\ref{thm:main} assuming the profile signs]
@@ -191,6 +205,7 @@ This completes the large-dimensional part of
 the other dimensions, including the common endpoint $n=1500$.
 
 \input{finite}
+\input{rigidity}
 \section*{Verification and scope}
 In the accompanying directory \texttt{checks}, run
 \begin{verbatim}
@@ -211,9 +226,12 @@ manuscript. The proof search, writing and internal reviews used AI
 systems. No independent human review is claimed.
 
 \section*{Contributions}
-AI-assisted work. Shuo Zhang directed the research: selecting the problem, designing the research process and its acceptance standards, and making the strategic decisions.
-GPT (OpenAI; GPT-6.3 Astra) found the approach, wrote the proof, the certificate programs and the manuscript.
-Claude (Anthropic; Opus 5.5) proposed the problem as a follow-up to the buckling work, carried out the pre-start check with GPT, performed the two independent reviews described above and prepared the release.
+Shuo Zhang selected the problem, directed the research and set the
+acceptance standards.
+GPT (OpenAI, GPT-6.3 Astra) found the approach and wrote the
+proof, the certificate programs and the version~1 manuscript.
+GPT also developed the equality proof and prepared this revision.
+Claude (Anthropic, Opus 5.5) proposed the problem as a follow-up to the buckling work, carried out the pre-start check with GPT, performed the two independent reviews described above and prepared the first release.
 The methods of Suragan and of Dai, Sun and Zhang in dimensions four and five, and the nonlinear energy from the buckling manuscript, are credited in the text. The low-dimensional cases $n\le5$ are reproved, not claimed as new.
 The author takes responsibility for the content. Not peer reviewed.
 \begin{thebibliography}{9}\raggedright

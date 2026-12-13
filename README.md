@@ -1,12 +1,25 @@
 # Rayleigh's clamped plate conjecture in every dimension
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25164964.svg)](https://doi.org/10.5281/zenodo.25164964)
+[Version 2 (PDF)](rayleigh.pdf) · [Equality proof](rigidity.tex) · [LaTeX source](rayleigh.tex) · [Verification record](verification/README.md) · [Version 1 on Zenodo](https://doi.org/10.5281/zenodo.25164964)
 
-[Paper (PDF)](rayleigh.pdf) · [Zenodo preprint](https://doi.org/10.5281/zenodo.25164964) · [LaTeX source](rayleigh.tex) · [Verification record](verification/README.md)
+**Version 2 · 14 December 2026.** This computer-assisted preprint proposes a proof of the volume inequality and characterizes all equality cases in every dimension. It has not undergone peer review or formal verification.
 
-**Status (14 December 2026): computer-assisted proof with a verification record, not peer reviewed.** For every integer n ≥ 1 and every open set Ω ⊂ ℝⁿ with 0 < |Ω| < ∞, the first clamped plate eigenvalue Γ₁(Ω) = inf ∫|ΔU|²/∫U² over H²₀(Ω) is at least its value on the ball of the same volume. Rayleigh conjectured this for the plane in 1877. Before this work it was known for n = 2, 3 (Nadirashvili; Ashbaugh–Benguria, 1995) and n = 4, 5 (Suragan, arXiv:2611.11250; Dai–Sun–Zhang, arXiv:2611.29957); both 2026 papers show that their same-domain comparison fails in dimension six. The cases n ≥ 6 are new here; n ≤ 5 are reproved by the same argument and not claimed as new.
+For every integer n ≥ 1 and open set Ω ⊂ ℝⁿ of positive finite volume, the first clamped plate eigenvalue Γ₁(Ω) = inf ∫|ΔU|²/∫|U|² over nonzero U in H²₀(Ω) is at least its value on the ball of the same volume. We define H²₀ by closure of smooth compactly supported tests with zero extension.
 
-The proof, certificates and manuscript were written by GPT-6.3 Astra (OpenAI). Two independent adversarial reviews by Claude (Opus 5.5, Anthropic) found no gap; see [verification/README.md](verification/README.md). There is no peer review and no formal proof-assistant verification. The method extends the nonlinear-energy approach of our [buckling paper](https://doi.org/10.5281/zenodo.25163131).
+### Equality and uniqueness
+
+**Theorem 2, Section 6.** Equality holds exactly when Ω is an open ball B with a relatively closed set of zero Sobolev (2,2)-capacity removed. Equivalently, Ω is contained in an equal-volume ball B with the same zero-extended H²₀ space. The ball is unique, and its radial profile spans the first eigenspace on Ω.
+
+* For locally Lipschitz domains only balls give equality. In dimensions 1–3 this holds for all open sets.
+* In dimensions 4 and higher, deleting a single interior point preserves equality. Zero volume alone does not guarantee removability.
+
+The proof retains the three nonnegative squares from the local comparison on a small region where the eigenfunction and its gradient are nonzero. Their vanishing fixes a center. Analytic continuation and the zero-extension condition recover the ball. This argument uses the strict multiplier bound already established in Sections 4 and 5. All version 1 sign certificates are unchanged.
+
+### Background and review scope
+
+Rayleigh posed the planar question in 1877. The paper discusses earlier work in dimensions 2 and 3 by Nadirashvili and Ashbaugh–Benguria, and in dimensions 4 and 5 by [Suragan](https://arxiv.org/abs/2611.11250) and [Dai–Sun–Zhang](https://arxiv.org/abs/2611.29957). The two latter works already discuss equality in those dimensions. We reprove the cases n ≤ 5 and claim no novelty there. The method builds on the nonlinear energy of the [buckling paper](https://doi.org/10.5281/zenodo.25163131).
+
+GPT wrote the proof and certificates. Two adversarial Claude reviews covered the [version 1 comparison](verification/README.md#version-1). The new argument has a separate [internal GPT review](verification/rigidity.md) and [check of strictness and overlap](verification/overlap.md). The Zenodo link above points to the original comparison-only manuscript.
 
 ## Reproduce the principal checks
 
@@ -35,6 +48,7 @@ Here t = (k²−r²)/(2k). At the center and boundary use the analytic limits in
 
 These are supplementary checks. For symbolic scripts install sympy==1.14.0. Run the scripts in separate Python processes. 
 
+* [audit/overlap.py](audit/overlap.py) compares four expressions with direct Bessel expansions at n = 1500 and t = 2. See [logs/overlap.txt](logs/overlap.txt). [audit/barriers.py](audit/barriers.py) checks the identities behind strict monotonicity in Section 4.1. These supplementary checks do not replace the uniform sign proofs.
 * audit/direct.py brackets k² by bisection for dimensions 1–6 using the defining power series and geometric tail bounds. It constructs the Taylor coefficients directly without the main Bessel evaluations or order recurrence. It shares Arb and the ten sign expressions with the primary program.
 * audit/core.py verifies the local square, the differential identities, the fixed trial function and interior bounds. audit/formulas.py checks the ten implemented sign polynomials by symbolic differentiation. audit/gradcheck.py prints the two barrier coefficients and zeros for the stated identities.
 * audit/audit-c2.py reconstructs the boundary test via two scalar equations, forward continuants and explicit cosine weights. audit/audit-far.py uses SymPy and a Bernstein expansion over integers. The separate implementations also appear in the review directory.

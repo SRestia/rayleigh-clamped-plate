@@ -1,6 +1,8 @@
 # Rayleigh's clamped plate conjecture in every dimension
 
-[Paper (PDF)](rayleigh.pdf) · [LaTeX source](rayleigh.tex) · [Verification record](verification/README.md)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25164964.svg)](https://doi.org/10.5281/zenodo.25164964)
+
+[Paper (PDF)](rayleigh.pdf) · [Zenodo preprint](https://doi.org/10.5281/zenodo.25164964) · [LaTeX source](rayleigh.tex) · [Verification record](verification/README.md)
 
 **Status (14 December 2026): computer-assisted proof with a verification record, not peer reviewed.** For every integer n ≥ 1 and every open set Ω ⊂ ℝⁿ with 0 < |Ω| < ∞, the first clamped plate eigenvalue Γ₁(Ω) = inf ∫|ΔU|²/∫U² over H²₀(Ω) is at least its value on the ball of the same volume. Rayleigh conjectured this for the plane in 1877. Before this work it was known for n = 2, 3 (Nadirashvili; Ashbaugh–Benguria, 1995) and n = 4, 5 (Suragan, arXiv:2611.11250; Dai–Sun–Zhang, arXiv:2611.29957); both 2026 papers show that their same-domain comparison fails in dimension six. The cases n ≥ 6 are new here; n ≤ 5 are reproved by the same argument and not claimed as new.
 

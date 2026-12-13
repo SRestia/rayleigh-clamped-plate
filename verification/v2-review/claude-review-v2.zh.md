@@ -136,7 +136,7 @@ v1 的比较定理（定理 1）按约定视为已给定。
 - **独立数值检验**：我另写了一个 mpmath 脚本（60 位精度，Bessel 闭式，Gauss–Legendre 积分求 f，与作者代码不共享任何部分）。
   - 覆盖 n=1,2,3,4,5,6,7,20,100，取 r/k=0.001…0.999 共 7 个点。
   - g 都在 (0,1) 内并单调递增，例如 n=1 时 g 从 0.0018 增到 0.9999993；1−g 的量级为 O(δ²)。
-  - 脚本：C:\Users\S\AppData\Local\Temp\claude\s\431203851930\scratchpad\gcheck.py
+  - 脚本：verification/v2-review/gcheck.py
 
 ### 审计脚本
 

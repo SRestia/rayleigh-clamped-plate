@@ -1,0 +1,4 @@
+n=1 N=72 bits=258 k=2.3650203724 error-ratio<1/3 PASS
+n=2 N=73 bits=260 k=3.1962206166 error-ratio<1/3 PASS
+n=3 N=74 bits=262 k=3.9266023120 error-ratio<2^(-208) PASS
+Elapsed 0.05s

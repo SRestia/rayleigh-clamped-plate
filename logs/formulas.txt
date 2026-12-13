@@ -1,0 +1,1 @@
+All ten signs and derivative terms verified symbolically.

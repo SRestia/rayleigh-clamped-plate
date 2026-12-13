@@ -1,0 +1,54 @@
+\subsection{The boundary layer in large dimensions}\label{sec:bd}
+For $n\ge1500$ set $b=1/k$, $\alpha=n/k$, $t=(k^2-r^2)/(2k)$.
+We shall cover
+\begin{equation}\label{eq:box}
+ 0\le t\le 2,\qquad 1.95\le\alpha\le2,\qquad 0\le b\le0.00137 .
+\end{equation}
+
+\paragraph{Enclosure of the parameters.}
+Put $a=n/2\ge750$. Since $k>a$, we have $\alpha<2$ and $b<0.00137$.
+To see $\alpha>1.95$, take $v(r)=r^l(1-r)$ with $l=80$ in the
+Dirichlet Rayleigh principle for $-d^2/dr^2+(a^2-1/4)/r^2$ on
+$(0,1)$. Its positive ground state is $\sqrt r\,J_a(j_{a,1}r)$.
+Direct integration gives
+\[
+ \frac{k^2}{a^2}<\frac{j_{a,1}^2}{a^2}\le
+ \frac{(2l+2)(2l+3)}{(2l-1)2l}
+ \left(1+\frac{l^2-1/4}{a^2}\right)
+ <\frac{2781921}{2650000}<\left(\frac{40}{39}\right)^2 .
+\]
+Indeed $\int_0^1 |v'|^2=l/[(2l-1)(2l+1)]$ and
+$\int_0^1 v^2=2/[(2l+1)(2l+2)(2l+3)]$.
+\paragraph{A regular numerator.}
+Dots here denote $t$ derivatives. Set $G=1-2bt$, $U=u$, $T=\Delta u$,
+$P=\dot U$, $Q=-\dot T$, with these radial functions expressed in
+$t$. This $G$ is just $r^2/k^2$. The ball data give
+\[
+ (T,U,P,Q)(0)=(1,0,0,\eta),\qquad
+ \dot T=-Q,\quad\dot U=P,\quad G\dot P=T+\alpha P,\quad
+ G\dot Q=\alpha Q-U.
+\]
+Write $J=T+\alpha P$ and form
+\begin{align*}
+ Z_0&=(J+bP)P+UQ,\qquad Y_0=J^2+GQP,\\
+ V_0&=b^2P^2+J^2-(\alpha+b)JP+U^2+2GQP-(\alpha-b)UQ,\\
+ W_0&=G(Y_0\dot Z_0-Z_0\dot Y_0)-bY_0 Z_0,\\
+ K_0&=G(V_0 Z_0\dot W_0-\dot V_0 Z_0 W_0-2V_0 W_0\dot Z_0)
+               +2(Y_0+bZ_0)V_0 W_0 .
+\end{align*}
+In fact $p=\sqrt G P$, $A=(J/P-b)/\sqrt G$, $D=Q/P$,
+$Z=Z_0/(\sqrt G P^2)$, $Y=Y_0/(G P^2)$, $V=V_0/(G P^2)$ and
+$y'=W_0/(G Z_0^2)$. Hence, wherever $y'\ne0$,
+\[
+  (\log|L'/y'|)'=\frac{K_0}{\sqrt G\, V_0 Z_0 W_0}.
+\]
+The identity after clearing $y'$ is valid also at its zeros by
+differentiation. The coefficients of $t^0,t^1,t^2$ in $K_0$ vanish
+identically for any $\eta,\alpha,b$. This follows by substitution of
+the first four recursion steps below, also checked by
+\texttt{c2audit.py}.
+In particular, substitution gives the identity without division by $y'$,
+\[
+ K_0=G^{5/2}Z_0^3 P^2 f^2(L''y'-L'y'').
+\]
+

@@ -1,0 +1,240 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\setlength{\emergencystretch}{2em}
+\title{A nonlinear energy for Rayleigh's clamped plate problem\\
+\large Volume comparison in every dimension}
+\author{Shuo Zhang\thanks{ORCID \href{https://orcid.org/0009-0001-3612-7703}{0009-0001-3612-7703}. Independent researcher. GitHub: SRestia.}\\[2pt]\normalsize with Claude (Anthropic) and GPT (OpenAI); see the contribution statement before the references}
+\date{14 December 2026 \quad $\cdot$ \quad Preprint, version 1}
+\begin{document}
+\maketitle
+\begin{abstract}
+We propose a computer-assisted proof that the ball minimizes the
+fundamental clamped plate eigenvalue at fixed volume in every
+dimension $n\ge1$. A transformation of a function and its gradient
+gives a scalar energy that decreases under symmetric rearrangement.
+Its gradient integrand has second derivative between zero and two.
+This upper bound absorbs the local error with a single divergence
+field. The lower bound yields the comparison on the ball.
+We reduce the required signs to a finite collection of explicit
+polynomial and real-ball arithmetic tests. In large dimensions a
+single analytic argument and two uniform certificates suffice.
+\end{abstract}
+\begin{quote}\small
+\textbf{Status (14 December 2026): computer-assisted proof with a verification record, not peer reviewed.}
+The proof, the certificates and the manuscript were written by an AI system (GPT-6.3 Astra, OpenAI). Two independent reviews by Claude (Opus 5.5, Anthropic), which did not write the text, examined it adversarially.
+The analytic review rederived the local square identity, the differential identities, the endpoint expansions and the certificate interfaces symbolically, checked the rearrangement and volume step, and found no gap.
+The computational review reran every certificate in an isolated copy (dimensions $1$--$1500$, the boundary and far-field certificates, and the audits; all outputs identical to the recorded logs), checked that each script certifies exactly the inequality the analysis needs, and cross-checked the certified quantities with an independent 60-digit implementation at $n=1,2,3,6,7,20,100,1500,1501,5000$; it found no uncovered dimension or radius.
+A literature search on 14 December 2026 found no earlier or concurrent claim for any $n\ge6$.
+There is no peer review and no formal (Lean) verification. Code, logs and review records: \url{https://github.com/SRestia/rayleigh-clamped-plate}.
+\end{quote}
+
+
+\section{The comparison}
+For an open set $\Omega\subset\mathbb R^n$ let $H^2_0(\Omega)$ be the
+closure of $C_c^\infty(\Omega)$ in $H^2$, using zero extension.
+No regularity of its boundary or existence of a first eigenfunction
+on $\Omega$ is assumed.
+\begin{theorem}\label{thm:main}
+For every integer $n\ge1$ and $0<|\Omega|<\infty$, let $\Omega^*$ be a ball of
+volume $|\Omega|$. Then
+\[
+ \Gamma_1(\Omega)=\inf_{0\ne U\in H^2_0(\Omega)}
+ \frac{\int_\Omega|\Delta U|^2}{\int_\Omega |U|^2}
+ \ \ge\ \Gamma_1(\Omega^*)
+ = k^4\left(\frac{|B_1|}{|\Omega|}\right)^{4/n},
+\]
+where $k$ is the first positive cross-product zero defined in
+Section~\ref{sec:ray-ball} and $B_r$ is the centered ball of radius $r$.
+\end{theorem}
+
+The planar problem and its three-dimensional extension are treated
+in \cite{Nad,AB}. For higher dimensions see \cite{AL}. In dimensions
+four and five Suragan \cite{Sur} and Dai, Sun and Zhang \cite{DSZ}
+obtain a stronger comparison with the Dirichlet eigenvalue of the
+same set. Their transformations have an obstruction in dimension
+six. We use their homogeneous ansatz and the idea of retaining the
+full Hessian, together with the nonlinear energy approach of the
+buckling manuscript \cite{Buck}. The same calculation covers the low dimensions. No prior
+clamped plate comparison theorem is an input. We address neither uniqueness of minimizers
+nor the stronger same-domain inequality.
+
+\paragraph{The change in the comparison.}
+Rescale the problem to the volume of $B_k$, where the radial
+clamped solution $u$ satisfies $\Delta^2u=u$.
+To a real test $U$ associate
+$F=|\nabla U|f(|U|/|\nabla U|)$. The comparison energy has density
+$F^2H(|\nabla F|/F)$. Its defining profile is recovered from the
+flux $2|\nabla U|\nabla U/r$ on the positive set of $U$, where
+$r$ is determined by $u(r)/(-u'(r))=|U|/|\nabla U|$.
+On the ball we prescribe the negative logarithmic derivative $y$ of $F$
+and half the slope $L=H'(y)/2$.
+For a general test the inequality $0<L'\le y'$ is enough for a quadratic
+upper support with fixed curvature in the vector argument, centered
+at the gradient of the radial model. This permits a nonzero intercept
+in the large-gradient asymptotics of $H'$. It also leaves strictly
+positive slack on constant states, as computed in \eqref{eq:zero-plateau}.
+
+The proof has two parts. Sections~\ref{sec:zero-local} and
+\ref{sec:volume} reduce the comparison to radial inequalities.
+For $1\le n\le1500$ the reader can then go directly to
+Section~\ref{sec:finite}. For $n\ge1500$ the uniform argument in
+Section~\ref{sec:uniform} treats the gradient multiplier analytically
+and certifies one curvature inequality on two adjacent
+ranges of the boundary coordinate.
+
+\input{ball}
+\input{local}
+
+\section{Rearrangement and the volume constraint}\label{sec:volume}
+We continue under \eqref{eq:zero-signs} and $s'<0$.
+Put $\mathcal I(v)=\int_{\mathbb R^n}\mathcal W(|v|,\nabla v)$
+for real $v\in H^1(\mathbb R^n)$. This functional is continuous
+in the strong topology since $\mathcal W$ is continuous with
+$|\mathcal W(a,\xi)|\le C(a^2+|\xi|^2)$. Indeed any strongly converging
+sequence has a subsequence with summable norm errors from the limit,
+giving almost everywhere convergence and an $L^2$ majorant for the
+functions and gradients. Apply dominated convergence and the
+subsequence criterion.
+
+Let $F\ge0$ be the compactly supported Lipschitz function in
+\eqref{eq:zero-comparison}. For clarity we give the compact case of
+the polarization argument (see also \cite{VS}). Polarize toward a
+half-space containing the origin in its interior by placing the larger
+value of each reflected pair on the side of the origin. These operations
+preserve the Lipschitz bound by the max and min rules on each side and
+agreement on the reflecting hyperplane. They keep the support inside a
+fixed centered closed ball containing the original support. The uniform
+closure of all finite iterates, including $F$, is compact by
+Arzel\`a--Ascoli and closed under each such polarization. Every
+member has the same distribution of values on the ball by testing
+with continuous functions. Maximize $\int v(x)e^{-|x|^2}\,dx$ on this
+closure. If $|x|<|z|$ and $v(x)<v(z)$, polarization in the perpendicular
+bisector strictly increases the integral by continuity, a contradiction.
+Thus a maximizer is radial and nonincreasing, using continuity also for
+equal radii. It is a representative of $F^*$, the Schwarz rearrangement.
+Take finite iterates $F_j$ converging to $F^*$ uniformly and in $L^2$.
+Each polarization preserves $\mathcal I$ and the Dirichlet integral since at reflected pairs it sorts the two values
+and transfers the corresponding gradient lengths, by the Sobolev
+rules for maxima and minima and locality on ties. Thus $F_j$ converge weakly to $F^*$ in $H^1$ along a subsequence. For
+$\zeta=\nabla F^*$, convexity in the gradient yields
+\[
+ \mathcal I(F_j)\ge
+ \int\big[\mathcal W(F_j,\zeta)+
+  \partial_\xi\mathcal W(F_j,\zeta)\cdot(\nabla F_j-\zeta)\big].
+\]
+For $a>0,\xi\ne0$ the gradient derivative equals
+$aH'(|\xi|/a)\xi/|\xi|$. It is bounded by $2|\xi|$ and extends
+continuously by $2\xi$ at $a=0$ and by zero at $\xi=0$, since
+$H'(y)=2L$ and $L/y\to1$ at the outer endpoint.
+On a further subsequence use dominated convergence as above for
+the first term and strong $L^2$ convergence of the gradient derivative
+against weak convergence for the second. This proves
+$\mathcal I(F)\ge\mathcal I(F^*)$.
+
+Since $|\{F>0\}|\le|B_k|$, the rearrangement is supported in the
+closed ball and belongs to $H_0^1(B_k)$, as can be seen by contracting
+its support and mollifying. For real $v\in C_c^\infty(B_k)$, write
+$r=|x|$, $e_r=x/r$. The tangent line to $H$ at $y(r)$ gives
+\begin{align*}
+ \mathcal W(|v|,\nabla v)
+ &\ge -(L'+mL/r)v^2+2L|v||\nabla v|\\
+ &\ge -\operatorname{div}(L e_r v^2).
+\end{align*}
+The inner boundary flux tends to zero since $L=O(r)$ there.
+Integration and density therefore give $\mathcal I(F^*)\ge0$.
+This is where the volume assumption enters.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} assuming the profile signs]
+At volume $|B_k|$, \eqref{eq:zero-comparison} and the preceding
+inequalities give $\int(\Delta U)^2\ge\int U^2$, extending by density
+to $H^2_0(\Omega)$. Complex tests follow by separating real and
+imaginary parts. The profile of Section~\ref{sec:ray-ball} realizes
+equality on $B_k$ (cutting off a layer of thickness $\epsilon$ gives
+$H^2$ convergence since $u=O(\delta^2)$ and $u'=O(\delta)$ there).
+Dilation by a factor $\lambda$ multiplies the quotient by
+$\lambda^{-4}$, proving the result at every volume.
+\end{proof}
+
+\section{Uniform profile signs in large dimensions}\label{sec:uniform}
+The finite certificate of Section~\ref{sec:finite} proves $s'<0$
+and \eqref{eq:zero-signs} for $1\le n\le1500$. We give a separate
+uniform argument for $n\ge1500$. Auxiliary letters inside each
+certificate are local to that calculation.
+\input{gradient}
+
+\subsection{The remaining curvature test}
+For $n\ge1500$, $Z=A+2/r+sD>0$ since $1+rA>0$.
+Also $V>0$, since $V'=(2A-m/r)V+mZ/r^2$ implies
+\[
+ (r^m p^2 V)'=m r^{m-2}p^2 Z>0,
+\]
+and the product on the left tends to zero at the center since
+$V=O(r^{-2})$. Thus $L'=V/f^2>0$. It is enough to prove
+\begin{equation}\label{eq:cross}
+ L''y'-L'y''>0\qquad(0<r<k).
+\end{equation}
+Indeed $(y'/L')'<0$ and $y'/L'\to1$ at $k$ by the simple poles
+and their convergent Laurent series. This proves $y'>L'$ without
+any prior division by $y'$.
+We verify \eqref{eq:cross} on both sides of
+$(k^2-r^2)/(2k)=2$.
+
+\input{boundary}
+\input{c2}
+\input{far}
+
+This completes the large-dimensional part of
+\eqref{eq:zero-signs}. We now give the finite checks used for
+the other dimensions, including the common endpoint $n=1500$.
+
+\input{finite}
+\section*{Verification and scope}
+In the accompanying directory \texttt{checks}, run
+\begin{verbatim}
+python finite.py 1 1500 12
+python c2.py
+python c2audit.py
+python far.py
+\end{verbatim}
+The last argument of the first command is the worker count.
+The auxiliary script \texttt{c2audit.py} checks the change of variables
+between the two curvature numerators, the cancellations at the boundary
+and the three error comparisons. Run with assertions enabled. The
+checks use integer and rational arithmetic and Arb enclosures through
+\texttt{python-flint} 0.9.0. They address the displayed sign tests.
+The analytical reductions, domain coverage and error bounds require
+separate mathematical review. No proof assistant has checked this
+manuscript. The proof search, writing and internal reviews used AI
+systems. No independent human review is claimed.
+
+\section*{Contributions}
+AI-assisted work. Shuo Zhang directed the research: selecting the problem, designing the research process and its acceptance standards, and making the strategic decisions.
+GPT (OpenAI; GPT-6.3 Astra) found the approach, wrote the proof, the certificate programs and the manuscript.
+Claude (Anthropic; Opus 5.5) proposed the problem as a follow-up to the buckling work, carried out the pre-start check with GPT, performed the two independent reviews described above and prepared the release.
+The methods of Suragan and of Dai, Sun and Zhang in dimensions four and five, and the nonlinear energy from the buckling manuscript, are credited in the text. The low-dimensional cases $n\le5$ are reproved, not claimed as new.
+The author takes responsibility for the content. Not peer reviewed.
+\begin{thebibliography}{9}\raggedright
+\bibitem{Nad} N. S. Nadirashvili, \emph{Rayleigh's conjecture on the
+principal frequency of the clamped plate}, Arch. Rational Mech. Anal.
+129 (1995), 1--10.
+\bibitem{AB} M. S. Ashbaugh and R. D. Benguria, \emph{On Rayleigh's
+conjecture for the clamped plate and its generalization to three
+dimensions}, Duke Math. J. 78 (1995), 1--17.
+\bibitem{AL} M. S. Ashbaugh and R. S. Laugesen, \emph{Fundamental
+tones and buckling loads of clamped plates}, Ann. Scuola Norm.
+Sup. Pisa Cl. Sci. 23 (1996), 383--402.
+\bibitem{Sur} D. Suragan, \emph{Rayleigh's conjecture in dimensions
+four and five}, \href{https://arxiv.org/abs/2611.11250v1}{arXiv:2611.11250v1}.
+\bibitem{DSZ} G. Dai, Y. Sun and Y. Zhang, \emph{Rayleigh's conjecture
+for clamped plates in dimensions four and five},
+\href{https://arxiv.org/abs/2611.29957v1}{arXiv:2611.29957v1}.
+\bibitem{Buck} S. Zhang (with Claude and GPT), \emph{The first clamped buckling load in every dimension}, preprint, 2026, \href{https://doi.org/10.5281/zenodo.25163131}{doi:10.5281/zenodo.25163131};
+\href{https://github.com/SRestia/polya-szego-buckling}{SRestia/polya-szego-buckling}.
+\bibitem{VS} J. Van Schaftingen, \emph{Explicit approximation of
+the symmetric rearrangement by polarizations},
+\href{https://arxiv.org/abs/0902.0637}{arXiv:0902.0637}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,140 @@
+\section{A finite sign certificate}\label{sec:finite}
+Here we give the full details of the computer-assisted verification for the
+1500 individual dimensions $1\le n\le1500$, as recorded in
+\texttt{logs/all.txt} accompanying \texttt{finite.py}.
+For each such dimension the check covers the entire radial interval.
+The only nonstandard dependency of the program is
+\texttt{python-flint} (version 0.9.0 in the recorded run), used for
+Arb real ball and polynomial arithmetic.
+
+\paragraph{Regularized signs.}
+Use $R=k^2$, $t=r^2$, $z=1-t/R$ and a dot for $d/dt$. Write
+\[
+ P=p/r,\qquad Q=(\Delta u)'/r,\qquad U=u,\qquad M=-2\dot P.
+\]
+For this certificate only, multiply the radial solution by the positive
+constant making $Q(k)=2$. The ratios $s,A,D$ and the functions defined
+from them are unchanged. Form the entire functions of $z$
+\begin{align*}
+ Z_* &= P^2+tMP+UQ,\qquad Y_*=t M^2+QP,\\
+ V_* &=P^2+t^2 M^2-(n+1)tMP+U^2+2tQP-mUQ,\\
+ W_* &= Z_*Y_*+2t(\dot Y_* Z_*-Y_*\dot Z_*),\\
+ N_* &=P Z_*-U Y_*,\qquad H_*=tP^2+UP-tUM .
+\end{align*}
+Define two more entire functions
+\begin{align*}
+ K_* &= \dot V_* Z_* W_*+2\dot Z_* V_* W_*-\dot W_* V_*Z_*+Y_* V_* W_*,\\
+ G_* &= (Z_*-tY_*)N_* H_*\\
+ &\quad +2t(\dot N_* Z_* H_*-N_*\dot Z_* H_*-N_*Z_*\dot H_*).
+\end{align*}
+The ten functions in the table below are checked for strict positivity
+on $0<z\le1$.
+Indeed $A=-1/r+rM/P$, $s=U/(rP)$ and $D=Q/P$, so
+\begin{align*}
+ Z&=Z_* /(rP^2),& Y&=Y_*/P^2,& V&=V_* /(tP^2),\\
+ y&=rY_*/Z_*,& y'&=W_*/Z_*^2,& -s'&=H_* /(tP^2),\\
+ L'&=V_* /(tP^2 f^2),& g&=f tP N_* /(Z_*H_*).
+\end{align*}
+Logarithmic differentiation, using $f'/f=A-y$, gives
+\[
+ (\log(L'/y'))'=\frac{2r K_*}{V_* Z_* W_*},\qquad
+ (\log g)'=\frac{G_*}{r Z_* N_* H_*}.
+\]
+Both ratios $L'/y'$ and $g$ tend to one at the outer boundary, so
+positivity gives \eqref{eq:zero-signs}.
+
+\paragraph{Exact vanishing at the outer boundary.}
+The powers of $z$ which can be removed before checking positivity are
+\[
+\begin{array}{c|cccccccccc}
+ &P&Q& Z_*&Y_*&V_*& W_*&N_*&H_*&K_*&G_*\\ \hline
+ \text{power}&1&0&1&0&0&0&2&2&3&6 .
+\end{array}
+\]
+For the first eight entries use $P=O(z)$ and $U=O(z^2)$.
+To see the last two, write $\delta=k-r$ and use the convergent expansions
+from the endpoint calculation. In $L=\delta^{-1}+L_0+L_1\delta+O(\delta^2)$
+and $y=\delta^{-1}+y_0+y_1\delta+O(\delta^2)$, the $\delta^{-1}$ term
+of $L''=(2y-m/r)L'+mL/r^2$ gives $L_1=y_1$. Therefore
+$L'/y'=1+O(\delta^3)$, giving $K_*=O(z^3)$.
+As $f$ is analytic in $s$ near $s=0$ on the positive branch and $f(k)=1$,
+one has $g=f-sf_s=1+O(\delta^2)$. Thus $G_*=O(z^6)$. The program also
+checks that the intervals computed for these vanishing coefficients
+contain zero. The proof of vanishing is the analytic argument above.
+
+\paragraph{Computing the profile coefficients.}
+Let $\nu=n/2-1$ and $\mu=\nu+1$. The program brackets a positive zero
+$k$ of $J_\nu I_\mu+I_\nu J_\mu$ by strict opposite signs. The starting
+estimate and Newton steps are only used to locate the bracket. Arb verifies
+the signs at both endpoints and positivity of $J_\mu$ on the bracket.
+On $0\le r\le k$ the profiles have the form
+\[
+ P=\frac{r^{-\mu}J_\mu(r)}{k^{-\mu}J_\mu(k)}
+   -\frac{r^{-\mu}I_\mu(r)}{k^{-\mu}I_\mu(k)},\qquad
+ Q=\frac{r^{-\mu}J_\mu(r)}{k^{-\mu}J_\mu(k)}
+   +\frac{r^{-\mu}I_\mu(r)}{k^{-\mu}I_\mu(k)} .
+\]
+With the same denominators, the profile itself is
+\[
+ U=\frac{r^{-\nu}J_\nu(r)}{k^{-\mu}J_\mu(k)}
+   +\frac{r^{-\nu}I_\nu(r)}{k^{-\mu}I_\mu(k)}.
+\]
+The zero relation gives $U(k)=0$, so $U=(R/2)\int_0^z P(a)\,da$.
+The certificate for $P$ gives $J_\mu(r)>0$ for $0<r\le k$, hence
+$k<j_{\mu,1}$, independently of the initial guess.
+
+For $c=I_\mu(k)/(k I_\nu(k))$ set
+\[
+ j_{-1}=-1/c,\quad i_{-1}=1/c,\quad j_0=i_0=1,
+\]
+\[
+ j_{a+1}=\frac{(n+2a)j_a-j_{a-1}}R,\quad
+ i_{a+1}=\frac{i_{a-1}-(n+2a)i_a}R .
+\]
+These are the values of the terms of order $\mu+a$ with the respective
+denominators in the formula for $P$, by the Bessel recurrences.
+Thus the $z^a$ coefficients of $P,Q$ are
+$(R/2)^a(j_a\mp(-1)^a i_a)/a!$ by differentiation.
+
+\paragraph{Enclosures of every tail.}
+Let $\widehat J_\mu(k)=\Gamma(\mu+1)(2/k)^\mu J_\mu(k)$ and use the
+analogous convention for $I$. For either $P$ or $Q$ the absolute value
+of coefficient $a$ is bounded by
+\[
+ M_a=\left(\widehat J_\mu(k)^{-1}+\widehat I_\mu(k)^{-1}\right)
+ \frac{(R/4)^a}{a!\,(\mu+1)_a}
+ \exp\!\left(\frac{R}{4(\mu+1+a)}\right),
+\]
+where $(\mu+1)_a$ is the rising factorial. This follows by taking
+absolute values in the Bessel series of order $\mu+a$ and bounding
+the resulting normalized series by the exponential. Choose
+$N=\lfloor 3n/4\rfloor+72$. For $a\ge N$ and $0\le d\le3$ the ratio
+of successive bounds weighted by $a(a-1)\cdots(a-d+1)$ is at most
+\[
+ \frac{R}{(2N-4)(n+2+2N)}<\tfrac12,
+\]
+where the strict inequality is checked by the program. Thus on $[0,1]$
+we can replace the tail of either profile by $[-2M_N,2M_N] z^N$,
+and for any derivative through order three use the differentiated
+monomial with its own independent interval coefficient. Integration
+from zero is valid with the same bound on the coefficient. This gives
+enclosures for $P,Q,U$ and all their required derivatives separately.
+The code writes out the product rules for composite profiles before
+multiplying their interval polynomials. No derivative of an unknown
+bounded coefficient function is taken.
+
+At every fixed $z\in[0,1]$ the resulting interval coefficients $a_i$
+of any test therefore enclose coefficients of a polynomial with the
+correct value at that $z$. Below the corresponding order $j$ in the
+table the exact coefficients vanish independently of all tail choices,
+since each tail starts in degree at least $N-3>6$. For each test the
+program verifies $a_j>0$ and
+\[
+ a_j>2\sum_{i>j:\ a_i\ \text{not certified nonnegative}} |a_i|
+\]
+by interval comparisons. Since $z^i\le z^j$ for $i>j$, this proves
+strict positivity for $0<z\le1$. The error ratio in the log bounds
+the sum on the right without the factor two, divided by $a_j$, taking
+the worst of the ten tests for that dimension.
+For $n=1,2$ the program verifies ratios strictly below $1/3$.
+For $3\le n\le1500$ every recorded ratio is strictly below $2^{-208}$.

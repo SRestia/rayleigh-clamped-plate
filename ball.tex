@@ -1,0 +1,52 @@
+\subsection{Ball profile and bounds for the root}
+\label{sec:ray-ball}
+
+Write $\nu=n/2-1$, $m=n-1$ and let $j_{\mu,i}$ denote the $i$th
+positive zero of $J_\mu$. We use the standard Bessel product,
+the interlacing of the positive zeros at successive orders, and
+the differentiation formulas for the Bessel functions.
+Let $k$ be the first positive zero of
+\[
+ J_{\nu+1}(k)I_\nu(k)+J_\nu(k)I_{\nu+1}(k)=0.
+\]
+Then
+\begin{equation}\label{eq:ball-bracket}
+ j_{\nu,1}<k<j_{\nu+1,1}.
+\end{equation}
+Indeed the cross-product is positive up to and including $j_{\nu,1}$
+and negative at $j_{\nu+1,1}$. The zero in this interval is unique.
+For $h=J_\nu/I_\nu$ the cross-product is $-I_\nu^2 h'$ and
+\[
+ (r I_\nu^2 h')'=-2r I_\nu^2 h>0
+ \quad\text{on }(j_{\nu,1},j_{\nu+1,1}).
+\]
+For $n=1$, the normalized Bessel functions of order $-1/2$ are
+$\cos r$ and $\cosh r$. The condition is $\tan k=-\tanh k$ with
+$\pi/2<k<\pi$, and radial functions are even functions on $(-k,k)$.
+Set
+\[
+ u(r)=\frac12\left(\frac{k}{r}\right)^\nu
+ \left(\frac{I_\nu(r)}{I_\nu(k)}-\frac{J_\nu(r)}{J_\nu(k)}\right),
+ \qquad \eta=\frac{I_{\nu+1}(k)}{I_\nu(k)} .
+\]
+Thus $u$ is even analytic, with the value at the origin given by
+continuity. The two summands have Laplacian eigenvalues $1$ and $-1$,
+respectively, and the root condition gives
+\[
+ \Delta^2u=u,\quad u(k)=u'(k)=0,\qquad
+ u''(k)=\Delta u(k)=1,\qquad (\Delta u)'(k)=\eta>0 .
+\]
+Thus $\lambda=(\Delta u)'(k)/\Delta u(k)=\eta$.
+The function $p=-u'$ is a positive multiple of
+$r^{-\nu}J_{\nu+1}(r)(1-\rho)$ with
+$\rho=|J_\nu(k)/I_\nu(k)|I_{\nu+1}(r)/J_{\nu+1}(r)$.
+The product formula shows that $\rho$ increases strictly up to one at
+$k$. Hence $p>0$ on $(0,k)$, $p'(0)>0$, and $u>0$ on $[0,k)$.
+The clamped boundary data give $u\in H^2_0(B_k)$, and its quotient is
+one by integration by parts. This upper bound for $\Gamma_1(B_k)$
+suffices for comparison at volume $|B_k|$. The lower bound proved
+below applies also to the ball itself.
+
+We will use $k>n/2$. In fact $j_{\nu,1}\ge n/2$ by the
+identity $n\int_{B_1}v^2=-2\int_{B_1}v\,x\cdot\nabla v$
+and Cauchy--Schwarz applied to the Dirichlet ground state on $B_1$.

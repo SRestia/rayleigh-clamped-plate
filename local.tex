@@ -1,0 +1,199 @@
+\section{The scalar energy and the local comparison}
+\label{sec:zero-local}
+
+\paragraph{Profiles.}
+Write $m=n-1$. Let $u$ be the even analytic radial profile on the
+ball of radius $k$, satisfying $\Delta^2u=u$ and $u(k)=u'(k)=0$.
+Write $p=-u'$, with $p>0$ on $(0,k)$, $p'(0)>0$, $p'(k)<0$.
+Use
+\[
+ s=u/p,\quad A=-p'/p,\quad C=-1/r,\quad D=(\Delta u)'/p,
+ \qquad \lambda=(\Delta u)'(k)/\Delta u(k) .
+\]
+A prime means radial differentiation. We use $s'<0$, writing
+a subscript $s$ for differentiation in this coordinate.
+From $\Delta u=-p'-mp/r$ and $(\Delta u)''+m(\Delta u)'/r=u$,
+\begin{equation}\label{eq:zero-ode}
+ s'=sA-1,\quad C'=C^2,\quad A'=A^2+mCA-mC^2+D,\quad D'=s+(A+mC)D.
+\end{equation}
+Define
+\begin{align*}
+ Z&=A-2C+sD, & V&=A'+s^2+D+mCsD,\\
+ Y&=(A-C)^2+D, & y&=Y/Z,\\
+ f'/f&=A-y,\quad f(k)=1, & L&=Z/f^2.
+\end{align*}
+The normalization of $f$ is justified below. By \eqref{eq:zero-ode},
+\[
+ Z'=V+2AZ-2Y,\qquad V'=(2A+mC)V+mC^2 Z .
+\]
+In fact $(sD)'=s^2-D+(2A+mC)sD$ and
+$A''=(2A+mC)A'+mC^2(A-2C)+D'$. Hence
+\begin{equation}\label{eq:zero-flow}
+ L'=V/f^2,\qquad L''=(2y+mC)L'+mC^2L .
+\end{equation}
+The required inequalities on $(0,k)$ are
+\begin{equation}\label{eq:zero-signs}
+ Z>0,\qquad 0<L'\le y',\qquad
+ |g|\le1,\qquad
+ g=f-s f_s=f\frac{1-sy}{1-sA}.
+\end{equation}
+
+\paragraph{Endpoints.}
+At $r=k$ set $\delta=k-r$, $c=-p'(k)=\Delta u(k)>0$ and
+$a_0=(m/k-\lambda)/2$.
+Since $p''(k)=2ca_0$,
+\[
+ p=c\delta(1+a_0\delta+O(\delta^2)),\quad
+ A=\delta^{-1}+a_0+O(\delta),\quad s=\delta/2+O(\delta^2),
+ \quad D=\lambda/\delta+O(1).
+\]
+Thus $Z=\delta^{-1}+a_0+2/k+\lambda/2+O(\delta)$, and
+\[
+ Y=\delta^{-2}+(2a_0+2/k+\lambda)\delta^{-1}+O(1),\qquad
+ y=\delta^{-1}+a_0+\lambda/2+O(\delta).
+\]
+In particular $A-y$ is analytic there, so
+$f=1+\lambda\delta/2+O(\delta^2)$ and $L=\delta^{-1}+O(1)$.
+
+At zero, let $v=u(0)/p'(0)$, $D_0=v/n$, $K=1+vD_0$.
+Since $(\Delta u)'(0)=0$ and $(\Delta u)''(0)=u(0)/n$, we have
+\[
+ A=-1/r+O(r),\quad s=v/r+O(r),\quad
+ D=D_0+O(r^2),\quad Z=K/r+O(r),\quad Y=D_0+O(r^2).
+\]
+Hence $y=D_0r/K+O(r^3)$ and $A-y+1/r$ is odd analytic.
+For some $h>0$ we have
+\[
+ f=h/r+O(r),\qquad L=Kr/h^2+O(r^3).
+\]
+
+\paragraph{Defining the scalar energy.}
+The conditions \eqref{eq:zero-signs} ensure that $y$ increases
+from zero to infinity. Define $H$ on $[0,\infty)$ by
+\begin{equation}\label{eq:zero-H}
+ H(y)=(2y+mC)L-L',\qquad H(0)=-nK/h^2 .
+\end{equation}
+The endpoint expansions show continuity at zero. By
+\eqref{eq:zero-flow}, differentiation yields $H'(y)=2L$.
+In particular $H'(0)=0$, and $0<H''(y)=2L'/y'\le2$ for $y>0$.
+At the other end $H(t)=t^2+O(t)$ as $t\to\infty$ by
+\eqref{eq:zero-H} and the convergent Laurent expansions at $k$.
+The function $\eta\mapsto H(|\eta|)$ is convex on $\mathbb R^n$,
+with Hessian bounded above by twice the identity, since its radial
+and tangential eigenvalues away from zero are $H''(t)$ and
+$H'(t)/t$ respectively. The gradient extends continuously at zero,
+so integration along line segments, splitting at zero if necessary,
+gives, for every unit vector $e$ and every vector $\eta$,
+\begin{equation}\label{eq:zero-support}
+ H(|\eta|)\le H(y)+2L(\eta\cdot e-y)+|\eta-ye|^2 .
+\end{equation}
+Define the continuous integrand
+\[
+ \mathcal W(a,\eta)=
+ \begin{cases}
+ a^2H(|\eta|/a),&a>0,\\
+ |\eta|^2,&a=0.
+ \end{cases}
+\]
+In particular for $\kappa=h/v$ the constant-state comparison has
+strict slack given by
+\begin{equation}\label{eq:zero-plateau}
+ -1-\kappa^2 H(0)=nK/v^2-1=n/v^2>0 .
+\end{equation}
+
+\paragraph{The change of variables and its flux.}
+Put $b=-2C$ for $s>0$, and extend $f$ evenly and $b$ oddly
+in the variable $s$, setting $b(0)=0$. Define
+$\tilde b(s)=b(s)-(2/k)\operatorname{sgn}(s)$, continuous at zero.
+As $s\to+\infty$ we have convergent expansions
+\[
+ f=\kappa s+O(1/s),\qquad b=(2/v)s+O(1/s),
+\]
+since $s$ has a simple pole at $r=0$ and $1/s$ is an analytic
+coordinate there. Thus $f_s,f-sf_s,\tilde b_s,\tilde b-s\tilde b_s$
+are bounded at infinity. The functions $f,\tilde b$ are continuous
+and one-sided analytic at $s=0$ since $s$ has a simple zero at $r=k$.
+Consequently the maps
+\[
+ (t,q)\longmapsto |q|f(t/|q|),\qquad
+ (t,q)\longmapsto |q|\tilde b(t/|q|)
+\]
+extended at $q=0$ by $\kappa|t|,(2/v)t$ respectively are globally
+Lipschitz. Indeed their derivatives are uniformly bounded away from
+$t=0$ and $q=0$, and continuity permits integration along line
+segments split at these sets.
+
+Take real $U\in C_c^\infty(\Omega)$, $P=|\nabla U|$ and define
+\[
+ F=P f(U/P),\qquad \tilde J=P\tilde b(U/P)\nabla U,\qquad
+ J=\tilde J+(2/k)\operatorname{sgn}(U)P\nabla U .
+\]
+The extensions just given apply where $P=0$. In particular $F\ge0$
+and $F,\tilde J$ are compactly supported Lipschitz fields.
+Define the regular part of the divergence by
+\[
+ \mathcal D=\operatorname{div}\tilde J+
+ (2/k)\operatorname{sgn}(U)\operatorname{div}(P\nabla U).
+\]
+Then $\int_\Omega\mathcal D\le0$. Indeed approximate
+$\operatorname{sgn}(t)$ by $t/\sqrt{t^2+\varepsilon^2}$.
+Integration by parts against $\operatorname{div}(P\nabla U)$ gives
+the integral of $-\varepsilon^2P^3/(U^2+\varepsilon^2)^{3/2}\le0$.
+On the original side dominated convergence applies. This sign
+argument accommodates arbitrary nodal sets.
+
+\paragraph{Local comparison.}
+We prove almost everywhere that
+\begin{equation}\label{eq:zero-local}
+ |D^2U|^2-U^2+\mathcal D\ge\mathcal W(F,\nabla F).
+\end{equation}
+On $\{P=0\}$ the Hessian is zero almost everywhere by locality of
+weak derivatives. Likewise $\nabla F=0$ and $\mathcal D=0$ there
+since $F=\kappa |U|$ and both Lipschitz flux fields vanish there.
+Now use \eqref{eq:zero-plateau}. The set $\{U=0,P>0\}$ has measure
+zero. In the remaining case take $U,P>0$ by sign symmetry.
+All radial quantities are evaluated at $s=U/P$. In an orthonormal
+frame with first vector $e=\nabla U/P$ write
+\[
+ D^2U=\begin{pmatrix}\xi&\zeta^T\\ \zeta&T\end{pmatrix},\qquad
+ \tau=\operatorname{tr}T .
+\]
+When $n=1$, $\zeta,T$ are empty and $\tau=0$.
+All tangential terms are then omitted.
+Since $\nabla P=(D^2U)e$ and $\nabla(U/P)=e-s(D^2U)e/P$,
+\[
+ \mathcal D=\operatorname{div}J=b_sP^2+(2b-sb_s)P\xi+bP\tau,
+ \qquad \nabla F-yFe=g\big((\xi-AP)e+\zeta\big),
+\]
+where the second formula uses $f_s+Ag=yf$ and identifies
+$\zeta$ with a vector perpendicular to $e$.
+
+Two identities following directly from the profiles are
+\begin{align*}
+ f^2 H(y)&=2Y+mCZ-V=(A-2C)^2-(m+2)C^2-s^2,\\
+ Lfg&=\frac{Z-sY}{1-sA}
+       =A-2C-\frac{sC^2}{1-sA}=A+b-\tfrac12 s b_s .
+\end{align*}
+Here $b_s=2C^2/(1-sA)$. Expanding at $\xi=AP$, $T=CP I_m$ gives
+\begin{align*}
+ |D^2U|^2-U^2+\mathcal D
+ &= F^2 H(y)+2LfgP(\xi-AP)\\
+ &\quad+(\xi-AP)^2+2|\zeta|^2+|T-CP I_m|^2 .
+\end{align*}
+For instance the constant coefficient divided by $P^2$ is
+$A^2+mC^2-s^2+(1-sA)b_s+2bA+bmC=f^2H(y)$.
+Apply \eqref{eq:zero-support} with $\eta=\nabla F/F$
+and subtract $F^2H(|\eta|)$ from the preceding equality.
+The difference is at least
+\[
+ (1-g^2)(\xi-AP)^2+(2-g^2)|\zeta|^2+|T-CP I_m|^2\ge0 .
+\]
+This proves \eqref{eq:zero-local}. The expansion is exact on the
+radial profile, with $\xi=Ap$, $\zeta=0$, $T=Cp I_m$ and
+$|\nabla F|=yF$.
+Integrating and using $\int|D^2U|^2=\int(\Delta U)^2$ yields
+\begin{equation}\label{eq:zero-comparison}
+ \int_\Omega \big((\Delta U)^2-U^2\big)\ge
+ \int_\Omega \mathcal W(F,\nabla F) .
+\end{equation}
+

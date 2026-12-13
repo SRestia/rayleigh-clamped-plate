@@ -1,0 +1,122 @@
+\paragraph{A Taylor certificate with two interpolated parameters.}
+In this paragraph $\alpha$ and $b$ may vary independently in
+$[1.95,2]$ and $[0,0.00137]$ respectively. We prove
+$K_0/t^3>0.09$ on $0<t\le2$. All terminating decimals are rational.
+The auxiliary program \texttt{c2.py} uses real balls and polynomials
+over real balls in \texttt{python-flint}. Its checks concern a finite
+polynomial. We give uniform bounds for the approximation errors below.
+
+Write $\nu=n/2-1$. The initial value $\eta=I_{\nu+1}(k)/I_\nu(k)$
+is given by the continued fraction with denominators $\alpha+2ib$
+for $i=0,1,\ldots$, all numerators one. Indeed the corresponding
+successive tails are $I_{\nu+i+1}(k)/I_{\nu+i}(k)$ by recurrence.
+On the whole parameter rectangle one can define $\eta$ by this
+continued fraction. Each map $x\mapsto1/(d+x)$, $d\ge1.95$,
+takes $[0,1]$ into itself, and two successive maps have derivative
+in modulus at most $(1+1.95^2)^{-2}$. Using the first 120 denominators
+and terminal value zero gives $\tilde\eta$ with
+\[
+ |\eta-\tilde\eta|\le(1+1.95^2)^{-120}.
+\]
+The same estimate holds directly for the Bessel ratio since every
+positive tail is less than $1/1.95$ by the recurrence.
+
+For fixed parameters and initial value the Taylor coefficients
+at $t=0$ obey
+\[
+ (i+1)(T_{i+1},U_{i+1},P_{i+1},Q_{i+1})
+ =(-Q_i,P_i,T_i+(\alpha+2ib)P_i,(\alpha+2ib)Q_i-U_i).
+\]
+With initial value $\tilde\eta$ compute these coefficients through
+degree $N+2$, $N=190$. Ordinary polynomial operations, discarding
+only degrees above $N+2$, then give the coefficients $c_j=[t^j]K_0$
+through $j=N$, because at most two differentiations occur along
+any chain of operations.
+
+Use coordinates $\alpha=2-x/20$, $b=137z/100000$ on the unit square.
+For each $3\le j\le N$ interpolate $c_j$ at the $64$ points
+$(1+\cos((2i+1)\pi/128))/2$, $0\le i<64$, in each coordinate.
+Denote this tensor polynomial by $I c_j$. The program computes its
+coefficients by applying the orthonormal cosine matrix in each
+coordinate, with entries
+\[
+ \sqrt{\frac{2-\mathbf 1_{p=0}}{64}}
+ \cos\!\left(\frac{p(2i+1)\pi}{128}\right),
+ \qquad 0\le p,i<64 .
+\]
+If the resulting array for $j$ is $d_{pq}$, the coefficients in the
+shifted Chebyshev basis are
+\[
+ d_{pq}\sqrt{(2-\mathbf 1_{p=0})(2-\mathbf 1_{q=0})}/64.
+\]
+Since every basis function has modulus at most one on the square,
+\[
+ I c_j\ge l_j=\frac{d_{00}-2\sum_{p+q>0}|d_{pq}|}{64}.
+\]
+Starting from zero, update $v\leftarrow\min(0,l_j+2v)$ for
+$j=N,\ldots,4$. Inductively $v$ is nonpositive and bounds the
+nested polynomial at that stage from below for $0\le t\le2$.
+The program verifies by interval arithmetic
+\[
+ \sum_{j=3}^N(I c_j)t^{j-3}\ge l_3+2v>0.10 .
+\]
+
+\paragraph{Uniform error bounds.}
+Map each coordinate to the closed Bernstein ellipse of parameter
+$6$ for $[0,1]$, parametrized on its boundary by
+$(2+w+w^{-1})/4$ with $|w|=6$. On their product
+$|\alpha|\le2.053$, $\Re\alpha\ge1.897$ and $|b|<0.0028$.
+All 120 denominators before addition of the next reciprocal have
+real part greater than $1.2$, so $\tilde\eta$ is analytic there and
+has modulus at most one.
+
+For any complex initial value of modulus at most one and $|t|\le R$
+with $R\le5$ we have $0.972\le |G|\le1.028$. The differential system
+is analytic and has maximum absolute row sum less than $3.2$.
+Integration along straight segments gives
+$\max(|T|,|U|,|P|,|Q|)\le F=\exp(3.2R)$. In particular
+\[
+ |K_0|\le M_R=10^{10}\exp(25.6R).
+\]
+For explicit verification, first and second derivatives of each of
+the four functions are bounded by $4F$ and $11F$ respectively,
+using $G\ddot P=(\alpha+2b)\dot P-Q$ and
+$G\ddot Q=(\alpha+2b)\dot Q-P$. Hence $J,\dot J,\ddot J$ are
+bounded by $4F,10F,28F$. Each of $Y_0,Z_0,V_0$ and its first and
+second derivatives is bounded by $40F^2,400F^2,4000F^2$ respectively.
+The formula for $W_0$ now bounds $W_0,\dot W_0$ by
+$40000F^4,400000F^4$, which gives the displayed bound.
+
+By Cauchy's estimate on $|t|=2$, $|c_j|\le M_2/2^j$ on the product
+of ellipses. The coefficient for any initial value is a polynomial
+of degree at most eight in that value. By Cauchy's estimate on the
+unit circle of initial values its derivative on the unit disk is at
+most $36 M_2/2^j$. Consequently the error from using $\tilde\eta$
+in the retained coefficients, after dividing by $t^3$, is at most
+\[
+ \frac{188}{8}\,36 M_2(1+1.95^2)^{-120}<10^{-8}.
+\]
+The omitted Taylor tail for the true initial value, using $R=5$, is
+bounded after the same division by
+\[
+ \frac{M_5}{8}\frac{(2/5)^{191}}{1-2/5}<10^{-8}.
+\]
+
+Finally the shifted Chebyshev coefficient of $c_j$ of index
+$(p,q)$ has modulus at most $4 M_2\,2^{-j}6^{-p-q}$. Indeed the
+Laurent coefficients of the ellipse substitution satisfy this
+bound without the factor four by Cauchy's estimates, and pairing
+opposite frequencies costs at most four. At the interpolation
+points every cosine of frequency at least $64$ either vanishes or
+agrees up to a sign with a cosine of frequency less than $64$,
+by reduction modulo $128$ and reflection. Hence the interpolation
+error for each tensor basis function is at most two, and it is zero
+if both indices are less than $64$. Summing the two geometric
+tails and then summing over $j$ bounds the interpolation error by
+\[
+ \frac{188}{8}\,16 M_2\frac{6^{-64}}{(1-1/6)^2}<10^{-8}.
+\]
+The three numerical comparisons follow, for example, using
+$\exp(1)<11/4$ and rounding each exponent upward.
+This proves the claimed positive lower bound.
+

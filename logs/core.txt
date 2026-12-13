@@ -1,0 +1,10 @@
+PASS L derivative
+PASS V derivative
+PASS L second derivative
+PASS energy derivative
+PASS g
+PASS model gradient
+PASS Hessian remainder
+PASS test kinetic energy
+PASS trial and parameter rectangle
+Far bounds verified

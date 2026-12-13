@@ -1,0 +1,154 @@
+\subsection{An exact interior certificate in large dimensions}
+\label{sec:far}
+Here $n\ge1500$ and $\xi=(k^2-r^2)/(2k)\ge2$, with $r>0$.
+We use $1/2<k/n<0.52$. This follows from
+$1.95<\alpha<2$ in Section~\ref{sec:bd}. Terminating decimals denote exact rationals.
+
+\paragraph{The numerator.}
+A dot denotes $r\,d/dr$. Write $W=1+rA$, $S=rs$, $a=r^2$.
+The differentiations below use
+\[
+ \dot W=W^2-nW+aD,\quad \dot S=WS-a,\quad
+ \dot D=S+(W-n)D,\quad \dot a=2a.
+\]
+With $Z_*=rZ$, $Y_*=r^2 yZ$ and $V_*=r^2 V$ we have
+\begin{align*}
+ Z_*&=W+1+SD,&Y_*&=W^2+aD,\\
+ V_*&=\dot Z_*-Z_*+2Y_*-2(W-1)Z_*,&
+ N&=(\dot Y_*-Y_*)Z_*-Y_*\dot Z_* .
+\end{align*}
+Then $y'=N/(r^2Z_*^2)$, $L'=V_* /(r^2f^2)$ and
+$\dot V_*=(2W-m)V_*+m Z_*$. In particular
+\[
+ \mathcal K=\big[(2Y_*+(2-m)Z_*+2\dot Z_*)V_*+m Z_*^2\big]N
+                  - V_* Z_* \dot N
+\]
+has the sign of $L''y'-L'y''$, by multiplying this last expression
+by $r^5 f^2 Z_*^3$. This identity requires no division by $N$.
+We prove $\mathcal K>0$.
+
+\paragraph{Bessel variables.}
+Put $\mu=n/2$ and
+\[
+ B=rJ_{\mu+1}(r)/J_\mu(r),\qquad I=rI_{\mu+1}(r)/I_\mu(r),\qquad
+ b_i=\frac{2r^2}{j_{\mu,i}^2-r^2},\quad
+ i_i=\frac{2r^2}{j_{\mu,i}^2+r^2}.
+\]
+The product formulas give $B=\sum b_i$, $I=\sum i_i$. Use
+$q=\sum b_i^2/B$, $q_I=\sum i_i^2/I$ and $z=D-1$. The recurrences
+for Bessel functions and differentiation of the sums give
+\begin{align*}
+ B(2+q)&=\dot B=B^2-nB+a,&
+ I(2-q_I)&=\dot I=a-nI-I^2,\\
+ W&=B+z(B+I)/2,&
+ S&=n-B+z\big(n+(I-B)/2\big).
+\end{align*}
+For the last two identities use the two summands of $p$ in the
+ball formula. Their signed fractions are $1+z/2$ and $-z/2$.
+For $S$ one uses $rJ_{\mu-1}/J_\mu=n-B$ and
+$rI_{\mu-1}/I_\mu=n+I$.
+
+As $\dot b_i=2b_i+b_i^2$, Cauchy--Schwarz gives
+\[
+ 2B+(2B-n-2)q-q^2=\dot q
+       =2q-q^2+2\sum_i b_i^3/B\ \ge\ q(2+q).
+\]
+Hence
+\begin{equation}\label{eq:far-q}
+ (n-2B+4)q+2q^2\le 2B,\qquad
+ q/B\ge 2/(n+4).
+\end{equation}
+Indeed $q/B$ increases by the derivative inequality and
+$B=r^2/(n+2)+r^4/((n+2)^2(n+4))+O(r^6)$ gives its limit at zero.
+
+\paragraph{The constant term.}
+In $\mathcal K$, make the substitutions for $W,S$ above and put
+$D=1+z$, $a=B(n-B+2+q)$, after all differentiations.
+With $C_0=n-B$, the constant coefficient in $z$ is
+\begin{align*}
+ \mathcal K_0
+   &=-2 B^2(q+1)(n+1)\big[2(C_0+B(q+2))(C_0q-B(q+2))\\
+   &\hspace{47mm} +C_0(q-3)-5Bq-9B-q-3\big].
+\end{align*}
+Now $C_0+B(q+2)>0$ and $C_0q-B(q+2)\le-2q(q+2)$ by
+\eqref{eq:far-q}. The bracket is at most $-3n-4B(q+1)-q-3<0$.
+No assumption on the sign of $C_0$ was used.
+
+\paragraph{Range bounds for the other terms.}
+Set
+\[
+ x=B/n,\qquad y_1=I/B,\qquad u_1=1/n,\qquad
+ v_1=q/n,\qquad t_1=q_I/n.
+\]
+We have $0<y_1<1$, $0<t_1<u_1$ since $0<i_i<1$, and
+$u_1x\le v_1\le x$ by \eqref{eq:far-q} and $q\le B$.
+For the ratio $\rho$ from the ball formula,
+$\dot{\log\rho}=B+I\ge2r^2/(n+2)$ by the product.
+As $\rho(k)=1$ and $z=2\rho/(1-\rho)$ this gives
+\[
+ 0<z\le\frac{2}{\exp(2k\xi/(n+2))-1}<0.32,
+\]
+using $2k\xi/(n+2)>1.99$ and
+$\sum_{j=0}^6 (1.99)^j/j!>7.25$.
+
+To bound $x$, observe that $B<n/2$ for $r\le n/2$.
+Indeed at a first contact before $n/2$ the Riccati equation
+would give $\dot B<0$. At contact exactly at $n/2$ it would
+give $\dot B=0$, $\ddot B=2r^2>0$, also impossible.
+Moreover $I^2+nI<a$, so $I/n<0.23$ everywhere, by $k/n<0.52$.
+The clamping identity gives $B(k)=2n+I(k)$.
+If $B>n/2$, throughout $[r,k]$ we have
+$\dot B\ge(B-n/2)^2$. Integration yields
+\[
+ \frac1{x-1/2}\ge n\log(k/r)+\frac{n}{B(k)-n/2}
+ \ge\frac{n\xi}k+\frac1{1.73}>\frac1{0.23}.
+\]
+Thus $x<0.73$. For $x\le1/2$, \eqref{eq:far-q} gives
+$v_1\le\sqrt{x/n}<0.03$. On $1/2\le x\le0.73$ use
+\[
+ v_1=x-1-2u_1+\frac{a}{xn^2}<x-1+\frac{0.52^2}{x}.
+\]
+The last function is convex, so its upper bounds on $[0.50,0.69]$
+and $[0.69,0.73]$ follow by checking their endpoints.
+
+\paragraph{Coefficient check.}
+For clarity, the complete rational expansion algorithm is given here
+and in \texttt{far.py}. Write
+\[
+ F=\frac{\mathcal K-\mathcal K_0}{z B^2 n^6}.
+\]
+This is a polynomial in $(x,y_1,u_1,v_1,t_1,z)$ after substitution.
+In fact each monomial $B^i I^j q^d n^\ell z^h$ in the numerator
+becomes
+$x^{i+j-2} y_1^j v_1^d u_1^{8-i-j-d-\ell} z^{h-1}$,
+with nonnegative exponents. Let $F_0=F|_{u_1=v_1=0}$.
+The program checks exact divisibility
+\[
+ F_0=(x y_1^2+x-1+y_1)T .
+\]
+Use $a=B(n-B+2+q)=I(n+I+2-q_I)$ to replace $F$ by the equal value
+\[
+ F-F_0+T\big[2u_1+v_1-y_1(2u_1-t_1)\big].
+\]
+Next substitute $t_1=u_1\tau$, $v_1=u_1x+xv$ in the first row below
+and $t_1=u_1\tau$, $v_1=u_1x+v$ in the other rows.
+The intervals are closed, all lower limits other than that of $x$
+are zero, and the common upper limits for $u_1,\tau,z$ are
+$1/1500,1,0.32$, respectively.
+\[
+\begin{array}{c|cc|r}
+ x & \max y_1 & \max v & \text{positive terms}\\ \hline
+ {[0,0.10]}    &1&1&23360\\
+ {[0.10,0.50]} &1&0.03&24192\\
+ {[0.50,0.69]} &0.50&0.10&24192\\
+ {[0.69,0.73]} &0.35&0.11&24192
+\end{array}
+\]
+For each variable on $[l,h]$, substitute $(l+hX)/(1+X)$ with a
+fresh variable $X$ and multiply by $(1+X)^d$, where $d$ is the
+degree in that variable. The resulting polynomials have multidegree
+$(6,7,6,3,1,7)$ in the order $(x,y_1,u_1,v,\tau,z)$.
+All nonzero coefficients are positive, with the displayed counts.
+Continuity includes all upper endpoints, giving $F\ge0$. Together
+with $\mathcal K_0>0$ this proves $\mathcal K>0$ on the stated region.
+

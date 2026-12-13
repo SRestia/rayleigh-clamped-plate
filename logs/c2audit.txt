@@ -1,0 +1,9 @@
+scaled Z verified
+scaled Y verified
+scaled V verified
+scaled W verified
+scaled K verified
+Zero coefficients at radial boundary: 0,1,2
+error budget 9.921689192264616e-47
+error budget 3.522101899164165e-11
+error budget 5.986464226816024e-15

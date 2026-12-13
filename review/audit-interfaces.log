@@ -1,0 +1,5 @@
+K0 vanishing confirmed. Cubic leading term: (2*b - e)*(3*a*b - 2*a*e - 3*b**2 - 4*b*e + 2*e**2)/3
+Gamma majorant test 437400*x**6 + 6650910*x**5 + 10279710*x**4 - 80013555*x**3 - 256675383*x**2 - 252968082*x + 5312296
+Outer and inner boxes overlap at n=1500
+C2 global errors (ball arithmetic excluded) under [9.921689192264616e-47, 3.522101899164165e-11, 5.986464226816024e-15]
+Far bounds verified

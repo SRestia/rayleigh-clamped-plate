@@ -1,8 +1,8 @@
 # Rayleigh's clamped plate conjecture in every dimension
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25166087.svg)](https://doi.org/10.5281/zenodo.25166087)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25223605.svg)](https://doi.org/10.5281/zenodo.25223605)
 
-[Version 2 (PDF)](rayleigh.pdf) · [Zenodo v2](https://doi.org/10.5281/zenodo.25166087) · [all versions](https://doi.org/10.5281/zenodo.25164963) · [Equality proof](rigidity.tex) · [LaTeX source](rayleigh.tex) · [Verification record](verification/README.md)
+[Version 3 (PDF)](rayleigh.pdf) · [Zenodo v3](https://doi.org/10.5281/zenodo.25223605) · [Zenodo v2](https://doi.org/10.5281/zenodo.25166087) · [all versions](https://doi.org/10.5281/zenodo.25164963) · [Equality proof](rigidity.tex) · [LaTeX source](rayleigh.tex) · [Verification record](verification/README.md)
 
 > **Priority.** Dai, Sun and Zhang proved the inequality for all n ≥ 6, with equality, in [arXiv:2612.19965](https://arxiv.org/abs/2612.19965) (submitted 12 December 2026). Our proof was found independently and released one day later, before their preprint was public. It is an **independent rediscovery**; we claim no priority for n ≥ 6. The two proofs use closely related nonlinear energies.
 

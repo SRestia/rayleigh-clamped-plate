@@ -4,22 +4,24 @@
 
 [Version 2 (PDF)](rayleigh.pdf) · [Zenodo v2](https://doi.org/10.5281/zenodo.25166087) · [all versions](https://doi.org/10.5281/zenodo.25164963) · [Equality proof](rigidity.tex) · [LaTeX source](rayleigh.tex) · [Verification record](verification/README.md)
 
-**Version 2 · 14 December 2026.** This computer-assisted preprint proposes a proof of the volume inequality and characterizes all equality cases in every dimension. It has not undergone peer review or formal verification.
+> **Priority.** Dai, Sun and Zhang proved the inequality for all n ≥ 6, with equality, in [arXiv:2612.19965](https://arxiv.org/abs/2612.19965) (submitted 12 December 2026). Our proof was found independently and released one day later, before their preprint was public. It is an **independent rediscovery**; we claim no priority for n ≥ 6. The two proofs use closely related nonlinear energies.
 
-For every integer n ≥ 1 and open set Ω ⊂ ℝⁿ of positive finite volume, the first clamped plate eigenvalue Γ₁(Ω) = inf ∫|ΔU|²/∫|U|² over nonzero U in H²₀(Ω) is at least its value on the ball of the same volume. We define H²₀ by closure of smooth compactly supported tests with zero extension.
+**Version 3 · 15 December 2026.** This computer-assisted preprint gives an independent proof of the volume inequality and characterizes all equality cases in every dimension n ≥ 2. It has not undergone peer review or formal verification. Version 3 only adds the priority note and restricts the statement to n ≥ 2; the mathematics is unchanged from version 2.
+
+For every integer n ≥ 2 and open set Ω ⊂ ℝⁿ of positive finite volume, the first clamped plate eigenvalue Γ₁(Ω) = inf ∫|ΔU|²/∫|U|² over nonzero U in H²₀(Ω) is at least its value on the ball of the same volume. We define H²₀ by closure of smooth compactly supported tests with zero extension.
 
 ### Equality and uniqueness
 
 **Theorem 2, Section 6.** Equality holds exactly when Ω is an open ball B with a relatively closed set of zero Sobolev (2,2)-capacity removed. Equivalently, Ω is contained in an equal-volume ball B with the same zero-extended H²₀ space. The ball is unique, and its radial profile spans the first eigenspace on Ω.
 
-* For locally Lipschitz domains only balls give equality. In dimensions 1–3 this holds for all open sets.
+* For locally Lipschitz domains only balls give equality. In dimensions 2–3 this holds for all open sets.
 * In dimensions 4 and higher, deleting a single interior point preserves equality. Zero volume alone does not guarantee removability.
 
 The proof retains the three nonnegative squares from the local comparison on a small region where the eigenfunction and its gradient are nonzero. Their vanishing fixes a center. Analytic continuation and the zero-extension condition recover the ball. This argument uses the strict multiplier bound already established in Sections 4 and 5. All version 1 sign certificates are unchanged.
 
 ### Background and review scope
 
-Rayleigh posed the planar question in 1877. The paper discusses earlier work in dimensions 2 and 3 by Nadirashvili and Ashbaugh–Benguria, and in dimensions 4 and 5 by [Suragan](https://arxiv.org/abs/2611.11250) and [Dai–Sun–Zhang](https://arxiv.org/abs/2611.29957). The two latter works already discuss equality in those dimensions. We reprove the cases n ≤ 5 and claim no novelty there. The method builds on the nonlinear energy of the [buckling paper](https://doi.org/10.5281/zenodo.25163131).
+Rayleigh posed the planar question in 1877. The paper discusses earlier work in dimensions 2 and 3 by Nadirashvili and Ashbaugh–Benguria, and in dimensions 4 and 5 by [Suragan](https://arxiv.org/abs/2611.11250) and [Dai–Sun–Zhang](https://arxiv.org/abs/2611.29957). The two latter works already discuss equality in those dimensions. We reprove the cases n ≤ 5 and claim no novelty there. The case n ≥ 6, including equality, was first proved by [Dai–Sun–Zhang](https://arxiv.org/abs/2612.19965); see also their [buckling paper](https://arxiv.org/abs/2612.19973). The method builds on the nonlinear energy of the [buckling paper](https://doi.org/10.5281/zenodo.25163131).
 
 GPT wrote the proof and certificates. Two adversarial Claude reviews covered the [version 1 comparison](verification/README.md#version-1). The equality argument has an [internal GPT review](verification/rigidity.md), a [check of strictness and overlap](verification/overlap.md), and a third independent Claude review (verdict: closed, no gap; see [verification/README.md](verification/README.md#version-2)). There is no human expert review.
 
@@ -39,7 +41,7 @@ pdflatex -no-shell-escape -halt-on-error rayleigh.tex
 
 | Range | Argument | Expected record |
 |---|---|---|
-| 1–1500 inclusive | Section 5, ten analytic signs for the entire radial range | logs/all.txt contains 1500 PASS lines |
+| 1–1500 inclusive (n = 1 is elementary and outside the conjecture) | Section 5, ten analytic signs for the entire radial range | logs/all.txt contains 1500 PASS lines |
 | All n ≥ 1500 | Section 4.1–4.2, analytic control of the gradient multiplier and reduction to one sign | Check by reading the proof |
 | Outer region, 0 < t ≤ 2 | Section 4.3, interpolation and Taylor bounds | logs/c2.txt gives a lower bound above 0.1787 before approximation errors. logs/c2audit.txt checks the three error budgets, changes of variables and exact cancellations |
 | Inner region, t ≥ 2 and r > 0 | Section 4.4, rational coefficients | logs/far.txt gives positive counts 23360, 24192, 24192, 24192 |

@@ -7,13 +7,13 @@
 \title{A nonlinear energy for Rayleigh's clamped plate problem\\
 \large Volume comparison and equality in every dimension}
 \author{Shuo Zhang\thanks{ORCID \href{https://orcid.org/0009-0001-3612-7703}{0009-0001-3612-7703}. Independent researcher. GitHub: SRestia.}\\[2pt]\normalsize with Claude (Anthropic) and GPT (OpenAI)}
-\date{14 December 2026 \quad $\cdot$ \quad Preprint, version 2}
+\date{15 December 2026 \quad $\cdot$ \quad Preprint, version 3}
 \begin{document}
 \maketitle
 \begin{abstract}
 We propose a computer-assisted proof that the ball minimizes the
 fundamental clamped plate eigenvalue at fixed volume in every
-dimension $n\ge1$. Equality holds precisely for balls up to removal
+dimension $n\ge2$. Equality holds precisely for balls up to removal
 of relatively closed sets of zero $H^2$ capacity. In the equality
 case the first eigenvalue is simple. A transformation of a function and its gradient
 gives a scalar energy that decreases under symmetric rearrangement.
@@ -26,6 +26,17 @@ single analytic argument and two uniform certificates suffice.
 The local remainder determines the center of a minimizing ball
 from any one regular patch of a first eigenfunction.
 \end{abstract}
+\begin{quote}\small
+\textbf{Priority.} Dai, Sun and Zhang proved the volume inequality for
+all $n\ge6$, together with a characterization of equality on arbitrary
+open sets of finite volume, in \cite{DSZ6}, submitted to arXiv on
+12 December 2026. Our proof was found independently and released on
+Zenodo on 13 December 2026 (UTC), before their preprint was public.
+It is an independent rediscovery; we claim no priority for $n\ge6$.
+The two proofs use closely related nonlinear energies. Simplicity of the
+first eigenvalue in the equality case (Theorem~\ref{thm:rigidity}) is
+recorded as a remark, not claimed as a new result.
+\end{quote}
 \begin{quote}\small
 \textbf{Verification status.} This computer-assisted preprint has
 not been peer reviewed or formally verified. Two AI reviews by
@@ -48,7 +59,7 @@ closure of $C_c^\infty(\Omega)$ in $H^2$, using zero extension.
 No regularity of its boundary or existence of a first eigenfunction
 on $\Omega$ is assumed.
 \begin{theorem}\label{thm:main}
-For every integer $n\ge1$ and $0<|\Omega|<\infty$, let $\Omega^*$ be a ball of
+For every integer $n\ge2$ and $0<|\Omega|<\infty$, let $\Omega^*$ be a ball of
 volume $|\Omega|$. Then
 \[
  \Gamma_1(\Omega)=\inf_{0\ne U\in H^2_0(\Omega)}
@@ -67,7 +78,12 @@ obtain a stronger comparison with the Dirichlet eigenvalue of the
 same set. Their transformations have an obstruction in dimension
 six. We use their homogeneous ansatz and the idea of retaining the
 full Hessian, together with the nonlinear energy approach of the
-buckling manuscript \cite{Buck}. The same calculation covers the low dimensions. No prior
+buckling manuscript \cite{Buck}. The same calculation covers the low dimensions.
+The case $n\ge6$ was settled first by Dai, Sun and Zhang \cite{DSZ6},
+independently and about a day earlier, with a closely related nonlinear
+energy; see also their buckling paper \cite{DSZ48}. The finite
+certificates below also run through $n=1$, which is elementary and not
+part of the conjecture. No prior
 clamped plate comparison theorem is an input. Theorem~\ref{thm:rigidity}
 classifies all equality cases. We do not claim the stronger
 same-domain inequality.
@@ -233,7 +249,7 @@ GPT (OpenAI, GPT-6.3 Astra) found the approach and wrote the
 proof, the certificate programs and the version~1 manuscript.
 GPT also developed the equality proof and prepared this revision.
 Claude (Anthropic, Opus 5.5) proposed the problem as a follow-up to the buckling work, carried out the pre-start check with GPT, performed the two independent reviews described above and prepared the first release.
-The methods of Suragan and of Dai, Sun and Zhang in dimensions four and five, and the nonlinear energy from the buckling manuscript, are credited in the text. The low-dimensional cases $n\le5$ are reproved, not claimed as new.
+The methods of Suragan and of Dai, Sun and Zhang in dimensions four and five, and the nonlinear energy from the buckling manuscript, are credited in the text. The low-dimensional cases $n\le5$ are reproved, not claimed as new. The case $n\ge6$, including equality, was first proved by Dai, Sun and Zhang \cite{DSZ6}; our proof is an independent rediscovery.
 The author takes responsibility for the content. Not peer reviewed.
 \begin{thebibliography}{9}\raggedright
 \bibitem{Nad} N. S. Nadirashvili, \emph{Rayleigh's conjecture on the
@@ -250,6 +266,12 @@ four and five}, \href{https://arxiv.org/abs/2611.11250v1}{arXiv:2611.11250v1}.
 \bibitem{DSZ} G. Dai, Y. Sun and Y. Zhang, \emph{Rayleigh's conjecture
 for clamped plates in dimensions four and five},
 \href{https://arxiv.org/abs/2611.29957v1}{arXiv:2611.29957v1}.
+\bibitem{DSZ6} G. Dai, Y. Sun and Y. Zhang, \emph{Rayleigh's conjecture
+for clamped plates in dimensions six and higher},
+\href{https://arxiv.org/abs/2612.19965v1}{arXiv:2612.19965v1}, submitted 12 December 2026.
+\bibitem{DSZ48} G. Dai, Y. Sun and Y. Zhang, \emph{The P\'olya--Szeg\H{o} buckling
+conjecture in dimensions forty-eight and above},
+\href{https://arxiv.org/abs/2612.19973v1}{arXiv:2612.19973v1}, submitted 12 December 2026.
 \bibitem{Buck} S. Zhang (with Claude and GPT), \emph{The first clamped buckling load in every dimension}, preprint, 2026, \href{https://doi.org/10.5281/zenodo.25163131}{doi:10.5281/zenodo.25163131};
 \href{https://github.com/SRestia/polya-szego-buckling}{SRestia/polya-szego-buckling}.
 \bibitem{VS} J. Van Schaftingen, \emph{Explicit approximation of

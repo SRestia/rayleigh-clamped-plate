@@ -2,6 +2,8 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25223605.svg)](https://doi.org/10.5281/zenodo.25223605)
 
+> [Project difficulty · v2](https://github.com/SRestia/ai-for-math-research/blob/main/docs/scoring-v2.md)　 5-low ── **89.2** ── 5-medium　 ·　 Near the 88 boundary · filed under **5-medium**
+
 [Version 3 (PDF)](rayleigh.pdf) · [Zenodo v3](https://doi.org/10.5281/zenodo.25223605) · [Zenodo v2](https://doi.org/10.5281/zenodo.25166087) · [all versions](https://doi.org/10.5281/zenodo.25164963) · [Equality proof](rigidity.tex) · [LaTeX source](rayleigh.tex) · [Verification record](verification/README.md)
 
 > **Priority.** Dai, Sun and Zhang proved the inequality for all n ≥ 6, with equality, in [arXiv:2612.19965](https://arxiv.org/abs/2612.19965) (submitted 12 December 2026). Our proof was found independently and released one day later, before their preprint was public. It is an **independent rediscovery**; we claim no priority for n ≥ 6. The two proofs use closely related nonlinear energies.
@@ -62,6 +64,14 @@ These are supplementary checks. For symbolic scripts install sympy==1.14.0. Run 
 The proof requires checking the reductions and the error estimates as well as the computations. In particular, the equality of the first vanishing coefficients follows analytically. Numerical containment of zero alone would not prove it. The codes use Python, FLINT and Arb as trusted computation tools.
 
 ## Difficulty in our project
+
+**[v2 · S15](https://github.com/SRestia/ai-for-math-research/blob/main/docs/scoring-v2.md#收藏册怎样读) · 2026-12-30**　**89.2 · 5-medium** · Claude 92.1 · GPT 86.4. Within two points of the 88 boundary.
+
+The rating covers the all-dimensional clamped plate problem, including equality. The earlier classification below describes the collection at the time of release.
+
+The rating estimates the difficulty of the full original problem before a solution. It does not certify the proof or establish priority. Scores on the two scales are not directly comparable.
+
+### Original rating and scale (v1, historical)
 
 In our project this problem is rated **103/120, layer 6-low** (independent estimates: GPT 104, Claude 103). It is the first layer-6 problem we have completed.
 
